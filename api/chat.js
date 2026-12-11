@@ -9,6 +9,7 @@
 // Reply: { reply: "..." }
 // Error: { error: "..." } with a plain-language message, no key, no stack.
 //
+// GEMINI_API_KEY is read from Vercel Production env vars. Redeploy trigger 2026-12-11.
 // Model: gemini-3.5-flash-lite (verified 2026-12-10).
 // gemini-2.5-flash is retired, 404. gemini-flash-latest gave 503 once.
 
