@@ -2500,6 +2500,30 @@ h2.sec{font-size:3.25rem}
   var history = []; // {role: "user"|"model", content: string}
   var details = { name: "", business: "", contact: "" };
   var busy = false;
+  var sessionId = "ted-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  var inquiryLogged = false;
+  function logInquiryOnce(text, planLabel) {
+    if (inquiryLogged) return;
+    inquiryLogged = true;
+    var messages = history.slice(-19);
+    messages.push({ role: "user", content: text });
+    fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: messages,
+        visitorName: details.name || undefined,
+        business: details.business || undefined,
+        contact: details.contact || undefined,
+        planInterest: planLabel || undefined,
+        pageUrl: window.location.href,
+        sessionId: sessionId,
+        logInquiry: true,
+        logOnly: true,
+      }),
+      keepalive: true,
+    }).catch(function () {});
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -2724,6 +2748,7 @@ h2.sec{font-size:3.25rem}
       // Pricing questions get the confirmed plan prices right here,
       // so Ted always matches the pricing section on this page.
       if (/how much|price|pricing|cost|maintenance|monthly|plan/i.test(text) && !/book|schedule|appointment/i.test(text)) {
+        logInquiryOnce(text, "");
         offerPricing();
         return;
       }
@@ -2731,6 +2756,7 @@ h2.sec{font-size:3.25rem}
       // Booking requests open the in-site modal. Ted never confirms
       // a slot himself, only the confirmation email counts.
       if (/book|free check|free 10|schedule|appointment/i.test(text)) {
+        logInquiryOnce(text, bookingFor(text).label);
         offerBooking(text);
         return;
       }
@@ -2748,6 +2774,9 @@ h2.sec{font-size:3.25rem}
             visitorName: details.name || undefined,
             business: details.business || undefined,
             contact: details.contact || undefined,
+            pageUrl: window.location.href,
+            sessionId: sessionId,
+            logInquiry: !inquiryLogged,
           }),
         });
         var data = null;
@@ -2759,6 +2788,7 @@ h2.sec{font-size:3.25rem}
         } else {
           addMessage("agent", data.reply);
           history.push({ role: "model", content: data.reply });
+          if (data.logged) inquiryLogged = true;
         }
       } catch (e) {
         typing.remove();

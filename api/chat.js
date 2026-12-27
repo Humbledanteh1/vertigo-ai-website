@@ -41,8 +41,108 @@ Rules:
 - If visitor is angry or asks for a human, be calm and hand over to Sharif at Vertigogrowth1@gmail.com.
 - Do not give legal, medical or financial advice. Do not ask for passwords or payment details.`;
 
+const INQUIRY_FORM_VIEW_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfnJCSebD61t3uyrCiZJFoCj1lkdUyoHaZmPERF-FAFYgvXlA/viewform";
+const INQUIRY_FORM_RESPONSE_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfnJCSebD61t3uyrCiZJFoCj1lkdUyoHaZmPERF-FAFYgvXlA/formResponse";
+let inquiryFormCache = null;
+
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 1000;
+
+function cleanText(value, max = 500) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+function planInterest(text) {
+  const t = text.toLowerCase();
+  if (/seo/.test(t)) return "Website + AI Agent + SEO plan";
+  if (/custom|hvac builder|kitchen designer|freight estimator|colosseum|arden|aervik/.test(t)) return "Custom plan";
+  if (/ai agent|website agent|agent plan|chatbot|ted/.test(t)) return "Website + AI Agent plan";
+  if (/website|landing page/.test(t)) return "Website plan";
+  if (/free check|book|schedule|appointment/.test(t)) return "Free 10-minute check";
+  return "";
+}
+
+function isInquiry(body, messages) {
+  if (body.logInquiry === true) return true;
+  if (cleanText(body.visitorName) || cleanText(body.business) || cleanText(body.contact)) return true;
+  const userText = messages
+    .filter((m) => m.role !== "model")
+    .map((m) => m.content)
+    .join(" ")
+    .toLowerCase();
+  return /book|free check|price|pricing|cost|plan|contact|call me|email me|whatsapp|phone|website|landing page|seo|ai agent|website agent|chatbot|receptionist|concierge|missed call|get started|interested|help my business/.test(userText);
+}
+
+async function inquiryFormFields() {
+  if (inquiryFormCache) return inquiryFormCache;
+  const res = await fetch(INQUIRY_FORM_VIEW_URL, {
+    headers: { "User-Agent": "Vertigo AI inquiry logger" },
+  });
+  if (!res.ok) throw new Error("Inquiry form unavailable");
+  const html = await res.text();
+  const match = html.match(/FB_PUBLIC_LOAD_DATA_\s*=\s*(\[[\s\S]*?\])\s*;\s*<\/script>/);
+  if (!match) throw new Error("Inquiry form fields unavailable");
+  const data = JSON.parse(match[1]);
+  const items = data?.[1]?.[1] || [];
+  const fields = {};
+  for (const item of items) {
+    const title = item?.[1];
+    const entryId = item?.[4]?.[0]?.[0];
+    if (typeof title === "string" && entryId != null) fields[title] = `entry.${entryId}`;
+  }
+  const fbzx = html.match(/name="fbzx"\s+value="([^"]+)"/)?.[1] || "";
+  inquiryFormCache = { fields, fbzx };
+  return inquiryFormCache;
+}
+
+async function logInquiry(body, messages) {
+  if (!isInquiry(body, messages)) return false;
+  const userMessages = messages.filter((m) => m.role !== "model");
+  const latest = userMessages[userMessages.length - 1]?.content || "";
+  const allText = messages.map((m) => m.content).join(" ");
+  const values = {
+    Source: "Ted website agent",
+    "Visitor name": cleanText(body.visitorName, 120),
+    "Business name": cleanText(body.business, 160),
+    "Contact details": cleanText(body.contact, 200),
+    "Plan interest": cleanText(body.planInterest, 160) || planInterest(allText),
+    "Inquiry summary": cleanText(latest, 1000),
+    Conversation: messages
+      .map((m) => `${m.role === "model" ? "Ted" : "Visitor"}: ${m.content}`)
+      .join("\n")
+      .slice(0, 6000),
+    "Page URL": cleanText(body.pageUrl, 500),
+    "Session ID": cleanText(body.sessionId, 120),
+  };
+  const { fields, fbzx } = await inquiryFormFields();
+  const form = new URLSearchParams();
+  for (const [title, value] of Object.entries(values)) {
+    if (fields[title]) form.set(fields[title], value);
+  }
+  if (fbzx) form.set("fbzx", fbzx);
+  form.set("pageHistory", "0");
+  form.set("fvv", "1");
+  const res = await fetch(INQUIRY_FORM_RESPONSE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: form.toString(),
+    redirect: "manual",
+  });
+  return res.status >= 200 && res.status < 400;
+}
+
+async function logInquirySafely(body, messages) {
+  try {
+    return await Promise.race([
+      logInquiry(body, messages),
+      new Promise((resolve) => setTimeout(() => resolve(false), 4500)),
+    ]);
+  } catch {
+    return false;
+  }
+}
 
 function json(res, status, body) {
   res.status(status).setHeader("Content-Type", "application/json");
@@ -89,6 +189,15 @@ export default async function handler(req, res) {
   }
   if (contents.length === 0) {
     return json(res, 400, { error: "Send a message to chat with Vertigo AI." });
+  }
+
+  const plainMessages = contents.map((m) => ({
+    role: m.role,
+    content: m.parts[0].text,
+  }));
+  if (body.logOnly === true) {
+    const logged = await logInquirySafely(body, plainMessages);
+    return json(res, 200, { ok: true, logged });
   }
 
   // Visitor details, if already collected by the widget, as context only.
@@ -155,5 +264,9 @@ export default async function handler(req, res) {
     });
   }
 
-  return json(res, 200, { reply: reply.slice(0, 2000) });
+  const logged = await logInquirySafely(body, [
+    ...plainMessages,
+    { role: "model", content: reply.slice(0, 2000) },
+  ]);
+  return json(res, 200, { reply: reply.slice(0, 2000), logged });
 };
