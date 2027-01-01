@@ -2747,7 +2747,7 @@ h2.sec{font-size:3.25rem}
 
       // Pricing questions get the confirmed plan prices right here,
       // so Ted always matches the pricing section on this page.
-      if (/how much|price|pricing|cost|maintenance|monthly|plan/i.test(text) && !/book|schedule|appointment/i.test(text)) {
+      if (/how much|price|pricing|cost|maintenance|monthly|plans?|seo[^.?!]*(guarantee|ranking|bookings?)|(guarantee|ranking)[^.?!]*seo/i.test(text) && !/\b(book|schedule)\s+(a|the|with|me|an|my)\b|appointment/i.test(text)) {
         logInquiryOnce(text, "");
         offerPricing();
         return;
