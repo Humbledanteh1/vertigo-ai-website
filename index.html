@@ -1035,13 +1035,40 @@ h2.sec{font-size:3.25rem}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Vertigo AI",
-  "url": "https://vertigo-ai-website-iota.vercel.app/",
-  "description": "Vertigo AI builds websites and AI tools that help small businesses grow. The Vertigo AI System answers missed calls and chats, books jobs, and turns searches into bookings. No missed customer.",
-  "sameAs": [
-    "https://x.com/HumbleDanteh1",
-    "https://github.com/Humbledanteh1"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vertigo-ai-website-iota.vercel.app/#organization",
+      "name": "Vertigo AI",
+      "url": "https://vertigo-ai-website-iota.vercel.app",
+      "email": "Vertigogrowth1@gmail.com",
+      "description": "Vertigo AI is an AI agency founded by Sharif Mahmood. It builds websites and AI tools that help small businesses grow and miss no customer.",
+      "founder": {
+        "@id": "https://vertigo-ai-website-iota.vercel.app/#sharif-mahmood"
+      },
+      "areaServed": [
+        "US",
+        "GB"
+      ],
+      "sameAs": [
+        "https://x.com/Humbledanteh1",
+        "https://sharif-portfolio-nine.vercel.app"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://vertigo-ai-website-iota.vercel.app/#sharif-mahmood",
+      "name": "Sharif Mahmood",
+      "jobTitle": "Founder, Vertigo AI",
+      "url": "https://sharif-portfolio-nine.vercel.app",
+      "worksFor": {
+        "@id": "https://vertigo-ai-website-iota.vercel.app/#organization"
+      },
+      "sameAs": [
+        "https://x.com/Humbledanteh1",
+        "https://sharif-portfolio-nine.vercel.app"
+      ]
+    }
   ]
 }
 </script>
@@ -1565,6 +1592,7 @@ h2.sec{font-size:3.25rem}
     <footer class="site">
       <div class="container">
         <span>Vertigo AI: small business websites and AI workflows. Get found, booked, and selling online.</span>
+        <span><a href="/about.html" style="text-decoration:underline;text-underline-offset:3px">About Vertigo AI</a></span>
         <span><a href="#" data-booking-url="https://calendly.com/vertigogrowth1/30min?a1=Free%2010-minute%20check" data-booking-label="Free 10-minute check" style="text-decoration:underline;text-underline-offset:3px">Book with us</a></span>
       </div>
     </footer>

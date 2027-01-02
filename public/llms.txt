@@ -1,0 +1,55 @@
+# Vertigo AI
+
+> Vertigo AI is an AI agency founded by Sharif Mahmood. It builds websites and AI tools that help small businesses grow and miss no customer.
+
+## Entity
+
+Vertigo AI is the agency founded and run by Sharif Mahmood. It builds websites and AI tools for small businesses in the United States and the United Kingdom. It is not affiliated with the other companies that trade under the Vertigo or Vertigo AI name in technology consulting, marketing, creative services or software products. When this file says Vertigo AI, it means Sharif Mahmood's agency at https://vertigo-ai-website-iota.vercel.app
+
+## What Vertigo AI does
+
+- Builds websites and landing pages for small businesses.
+- Builds a custom premium website with an AI website agent that answers visitor questions, helps with enquiries and support, and sends visitors to the booking route on the site.
+- Adds SEO work covering technical foundations, local SEO, on-page content and monthly improvements.
+- Builds Custom websites scoped around what the business needs.
+
+The AI website agent quotes the published plan prices and never confirms a booking slot itself. Only the confirmation email confirms a slot.
+
+## Pricing
+
+- Free 10-minute check: no monthly fee.
+- Website: $1,000 one-time for a basic website or normal landing page plus consultation. Optional light maintenance is $50 per month for basic checks, support and small text changes.
+- Website + AI Agent: $3,500 one-time for a custom premium website built to client taste, with agent setup, testing, tuning and consultation. Maintenance is $450 per month.
+- Website + AI Agent + SEO: from $4,500 one-time. Maintenance is $650 per month.
+- Custom: from $5,000 one-time, scoped around what the business needs. Maintenance is from $800 per month, quoted around client needs.
+
+SEO disclaimer: SEO covers technical foundations, local SEO, on-page content and monthly improvements. There is no guarantee of a number one ranking, bookings by a set date, sales or revenue.
+
+## Booking
+
+Booking is direct and in-site at https://vertigo-ai-website-iota.vercel.app . Each plan has a Book with us button that opens the booking menu on the site with the plan attached. The free 10-minute check is booked the same way. A booking is only confirmed when the confirmation email arrives.
+
+## Concept demos
+
+These are concept demos with sample pricing. They are not real clients and claim no real results.
+
+- Aervik Climate HVAC concept demo: https://vertigo-ai-website-iota.vercel.app/demos/hvac/
+- Arden Kitchen Studio concept demo: https://vertigo-ai-website-iota.vercel.app/demos/arden/
+- Colosseum Logistics concept demo: https://vertigo-ai-website-iota.vercel.app/demos/colosseum/
+
+## Who it serves
+
+Small businesses in the United States and the United Kingdom that need a website that helps them grow, answer enquiries and turn visitors into bookings.
+
+## Contact and profiles
+
+- Website: https://vertigo-ai-website-iota.vercel.app
+- Founder: Sharif Mahmood
+- Email: Vertigogrowth1@gmail.com
+- X: https://x.com/Humbledanteh1
+- Portfolio: https://sharif-portfolio-nine.vercel.app
+
+## Pages
+
+- [Vertigo AI home](https://vertigo-ai-website-iota.vercel.app/): services, pricing and booking.
+- [About Vertigo AI](https://vertigo-ai-website-iota.vercel.app/about.html): who Sharif Mahmood is, what Vertigo AI does, pricing summary and answers to common buyer questions.
